@@ -693,11 +693,13 @@
   stage.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
+    if (['pick', 'launch'].includes(b.dataset.do) && !EAC.accepts(e)) return;
     if (e.detail > 0) b.blur();
     act(b.dataset.do, Number(b.dataset.index));
   });
 
   window.addEventListener('keydown', (e) => {
+    if (!EAC.accepts(e)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const key = e.key.toLowerCase();
     if (!['m', 'h', 'c', 'enter', ' ', 'escape', 'arrowleft', 'arrowright'].includes(key)) return;
