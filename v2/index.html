@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1645">
+  <title>Astro Academy · Maths missions · V2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Astro Academy">
+    <canvas id="space" width="1440" height="810" aria-hidden="true" tabindex="-1"></canvas>
+    <section id="screen" aria-label="Game controls"></section>
+    <div id="tools"></div>
+    <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="heading" hidden></section>
+    <p id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript>Turn on JavaScript to play Astro Academy.</noscript>
+  </main>
+  <script src="vendor/kaplay.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/maths.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/arcade.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
