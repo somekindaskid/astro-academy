@@ -326,6 +326,14 @@ strong {
   height: 150px;
   vertical-align: top;
 }
+.answerCanvas {
+  display: block;
+  width: 100%;
+  height: 68px;
+}
+.choice[aria-pressed='true'] .answerCanvas {
+  filter: brightness(0);
+}
 .answerText {
   display: block;
   width: 144px;

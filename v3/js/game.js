@@ -490,7 +490,7 @@
     <div class="roundInfo">Mission ${index + 1} / 9<span>${Maths.sectors[q.sector]}</span></div>
     <div class="flightXP">${gauge()}</div>
     <h1 class="sum"><span class="sr">${q.prompt}</span><canvas class="questionCanvas" width="1100" height="150" aria-hidden="true"></canvas></h1>
-    ${q.choices.map((n, i) => `<button class="choice" data-do="pick" data-index="${i}" aria-pressed="${i === selected}" style="left:${lanes()[i]}px"><span class="answerText">${n}</span></button>`).join('')}
+    ${q.choices.map((n, i) => `<button class="choice" data-do="pick" data-index="${i}" aria-label="${n}" aria-pressed="${i === selected}" style="left:${lanes()[i]}px"><span class="answerText"><canvas class="answerCanvas" width="280" height="140" data-answer-index="${i}" aria-hidden="true"></canvas></span></button>`).join('')}
     <div id="controls">
       ${button('hint', 'Hint', 'action sea', 'bulb')}
       <div class="keys"><kbd>←</kbd><kbd>→</kbd> Choose <kbd>Space</kbd> Launch</div>
@@ -518,6 +518,15 @@
       ctx.shadowColor = '#394590';
       ctx.shadowOffsetY = 7;
       ctx.fillText(q.prompt, canvas.width / 2, 70, 1050);
+      screen.querySelectorAll('.answerCanvas').forEach((answerCanvas) => {
+        const a = answerCanvas.getContext('2d');
+        a.clearRect(0, 0, answerCanvas.width, answerCanvas.height);
+        a.textAlign = 'center';
+        a.textBaseline = 'middle';
+        a.font = '600 ' + (112 + Math.floor(Math.random() * 12)) + 'px Fredoka, sans-serif';
+        a.fillStyle = '#ffffff';
+        a.fillText(String(q.choices[Number(answerCanvas.dataset.answerIndex)]), 140, 70, 260);
+      });
     }
     draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
