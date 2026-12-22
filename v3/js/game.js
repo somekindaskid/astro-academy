@@ -466,7 +466,8 @@
 
   function start() {
     startXP = pilot.xp;
-    questions = Maths.missions(hasPlayed);
+    // Vary the questions and answer positions on every flight.
+    questions = Maths.missions(true);
     index = 0;
     stars = 0;
     rewards = [];
@@ -699,7 +700,7 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (!EAC.accepts(e)) return;
+    if (mode === 'choose' && [' ', 'arrowleft', 'arrowright'].includes(e.key.toLowerCase()) && !EAC.accepts(e)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const key = e.key.toLowerCase();
     if (!['m', 'h', 'c', 'enter', ' ', 'escape', 'arrowleft', 'arrowright'].includes(key)) return;
