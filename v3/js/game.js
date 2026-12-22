@@ -489,16 +489,40 @@
     screen.innerHTML = `
     <div class="roundInfo">Mission ${index + 1} / 9<span>${Maths.sectors[q.sector]}</span></div>
     <div class="flightXP">${gauge()}</div>
-    <h1 class="sum">${q.prompt}</h1>
+    <h1 class="sum"><span class="sr">${q.prompt}</span><canvas class="questionCanvas" width="1100" height="150" aria-hidden="true"></canvas></h1>
     ${q.choices.map((n, i) => `<button class="choice" data-do="pick" data-index="${i}" aria-pressed="${i === selected}" style="left:${lanes()[i]}px"><span class="answerText">${n}</span></button>`).join('')}
     <div id="controls">
       ${button('hint', 'Hint', 'action sea', 'bulb')}
       <div class="keys"><kbd>←</kbd><kbd>→</kbd> Choose <kbd>Space</kbd> Launch</div>
       ${button('launch', 'Launch', 'action', pilot.ship)}
     </div>`;
+    drawQuestionArt(q);
     say(
       `Mission ${index + 1}. ${q.prompt} Choices are ${q.choices.join(', ')}. ${q.choices[0]} selected.`,
     );
+  }
+
+  function drawQuestionArt(q) {
+    const canvas = screen.querySelector('.questionCanvas');
+    const ctx = canvas.getContext('2d');
+    const sizes = [100, 104, 108];
+    const colors = ['#ffffff', '#f2f7ff', '#fff9da'];
+    const fontSize = sizes[Math.floor(Math.random() * sizes.length)];
+    const fill = colors[Math.floor(Math.random() * colors.length)];
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = '600 ' + fontSize + 'px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = fill;
+      ctx.shadowColor = '#394590';
+      ctx.shadowOffsetY = 7;
+      ctx.fillText(q.prompt, canvas.width / 2, 70, 1050);
+    }
+    draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+      if (canvas.isConnected) draw();
+    });
   }
 
   function select(i) {

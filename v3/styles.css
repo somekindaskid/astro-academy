@@ -320,6 +320,12 @@ strong {
 .choice:hover {
   transform: none;
 }
+.questionCanvas {
+  display: inline-block;
+  width: min(1100px, 100%);
+  height: 150px;
+  vertical-align: top;
+}
 .answerText {
   display: block;
   width: 144px;
